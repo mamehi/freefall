@@ -498,7 +498,7 @@ public enum Freefall {
     /// the menu-bar popover, onboarding and Settings. Registered in
     /// FreefallApp/main.swift as Control + Space.
     public static let talkShortcut = "⌃Space"
-    public static let talkShortcutWords = "hold Control and Space"
+    public static var talkShortcutWords: String { L10n.tr("hold Control and Space") }
     /// Instant commands that need no model or key (src/freefall/instant.py).
     public static let instantExamples = ["scroll down", "next tab", "zoom in", "open Safari", "again"]
 }

@@ -81,34 +81,34 @@ struct OnboardingView: View {
                         .frame(width: 16, height: 3)
                 }
             }
-            Text("Step \(page.rawValue + 1) of \(Page.allCases.count)").font(T.caption).foregroundStyle(P.ink3)
+            Text(L10n.format("Step %d of %d", page.rawValue + 1, Page.allCases.count)).font(T.caption).foregroundStyle(P.ink3)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Step \(page.rawValue + 1) of \(Page.allCases.count)")
+        .accessibilityLabel(L10n.format("Step %d of %d", page.rawValue + 1, Page.allCases.count))
     }
 
     struct Copy { let title, body, pane, waiting: String }
     var copy: Copy {
         switch page {
         case .microphone:
-            return Copy(title: "Let Freefall hear you", body: "Freefall hears you while you hold the talk keys, and all the time in Live mode. Your voice goes to the model you pick.",
-                        pane: "Privacy_Microphone", waiting: "Waiting for Microphone")
+            return Copy(title: L10n.tr("Let Freefall hear you"), body: L10n.tr("Freefall hears you while you hold the talk keys, and all the time in Live mode. Your voice goes to the model you pick."),
+                        pane: "Privacy_Microphone", waiting: L10n.tr("Waiting for Microphone"))
         case .screen:
-            return Copy(title: "Let Freefall see your screen", body: "While it is running, Freefall streams your whole screen to the model you pick, so it can see what you see and where to click.",
-                        pane: "Privacy_ScreenCapture", waiting: "Waiting for Screen Recording")
+            return Copy(title: L10n.tr("Let Freefall see your screen"), body: L10n.tr("While it is running, Freefall streams your whole screen to the model you pick, so it can see what you see and where to click."),
+                        pane: "Privacy_ScreenCapture", waiting: L10n.tr("Waiting for Screen Recording"))
         case .accessibility:
-            return Copy(title: "Let Freefall use your apps", body: "Accessibility lets Freefall press buttons and type for you, and stop the moment you touch the mouse or keyboard.",
-                        pane: "Privacy_Accessibility", waiting: "Waiting for Accessibility")
+            return Copy(title: L10n.tr("Let Freefall use your apps"), body: L10n.tr("Accessibility lets Freefall press buttons and type for you, and stop the moment you touch the mouse or keyboard."),
+                        pane: "Privacy_Accessibility", waiting: L10n.tr("Waiting for Accessibility"))
         case .model:
-            return Copy(title: "Pick a model", body: "Any provider works. Your key goes to the login Keychain and is handed only to the brain Freefall starts on this Mac.",
+            return Copy(title: L10n.tr("Pick a model"), body: L10n.tr("Any provider works. Your key goes to the login Keychain and is handed only to the brain Freefall starts on this Mac."),
                         pane: "", waiting: "")
         case .share:
-            return Copy(title: "What Freefall sends", body: "", pane: "", waiting: "")
+            return Copy(title: L10n.tr("What Freefall sends"), body: "", pane: "", waiting: "")
         case .tryIt:
-            return Copy(title: "Try a dry run", body: "Freefall looks at your screen and plans its steps. Dry run: it draws where it would act and clicks nothing.",
+            return Copy(title: L10n.tr("Try a dry run"), body: L10n.tr("Freefall looks at your screen and plans its steps. Dry run: it draws where it would act and clicks nothing."),
                         pane: "", waiting: "")
         case .sayHi:
-            return Copy(title: "Say hi", body: "Hold \(Freefall.talkShortcut) and say hello. Let go when you are done.", pane: "", waiting: "")
+            return Copy(title: L10n.tr("Say hi"), body: L10n.format("Hold %@ and say hello. Let go when you are done.", Freefall.talkShortcut), pane: "", waiting: "")
         }
     }
 
@@ -127,36 +127,36 @@ struct OnboardingView: View {
             tryIt
         } else if page == .sayHi {
             HStack(spacing: 8) {
-                keycap("control", "⌃", lit: state.listening)
+                keycap(L10n.tr("control"), "⌃", lit: state.listening)
                 Text("+").font(T.body).foregroundStyle(P.ink3)
-                keycap(nil, "space", lit: state.listening, wide: true)
+                keycap(nil, L10n.tr("space"), lit: state.listening, wide: true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Your talk shortcut").font(T.label).foregroundStyle(P.ink)
-                    Text("Works in any app. Also shown in the menu bar menu and Settings > Shortcuts.")
+                    Text(L10n.tr("Your talk shortcut")).font(T.label).foregroundStyle(P.ink)
+                    Text(L10n.tr("Works in any app. Also shown in the menu bar menu and Settings > Shortcuts."))
                         .font(T.caption).foregroundStyle(P.ink2).fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.leading, 6)
             }
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("Your talk shortcut: \(Freefall.talkShortcutWords). Works in any app.")
+            .accessibilityLabel(L10n.format("Your talk shortcut: %@. Works in any app.", Freefall.talkShortcutWords))
             .padding(.bottom, 16)
             HStack(spacing: 10) {
-                Button(replied ? "Start using Freefall" : "Start using Freefall") {
+                Button(L10n.tr("Start using Freefall")) {
                     state.onboarded = true
                     finish()
                 }
                 .buttonStyle(PrimaryButton())
-                Button("Skip for now") { state.onboarded = true; finish() }.buttonStyle(LinkButton())
+                Button(L10n.tr("Skip for now")) { state.onboarded = true; finish() }.buttonStyle(LinkButton())
             }
         } else {
             HStack(spacing: 10) {
                 if granted {
-                    Button("Next") { next() }.buttonStyle(PrimaryButton())
+                    Button(L10n.tr("Next")) { next() }.buttonStyle(PrimaryButton())
                 } else {
                     // Microphone: ask macOS first (an app appears under Privacy >
                     // Microphone only after it asked); after a decision, open Settings.
                     let ask = page == .microphone && mic.status == .notDetermined
-                    Button(ask ? "Allow Microphone" : "Open System Settings") {
+                    Button(ask ? L10n.tr("Allow Microphone") : L10n.tr("Open System Settings")) {
                         if page == .microphone {
                             Task { await mic.resolve { PermissionsModel.open(c.pane) } }
                         } else {
@@ -164,18 +164,18 @@ struct OnboardingView: View {
                         }
                     }
                     .buttonStyle(PrimaryButton()).disabled(mic.requesting)
-                    Button("Not now") { next() }.buttonStyle(SecondaryButton()).disabled(mic.requesting)
+                    Button(L10n.tr("Not now")) { next() }.buttonStyle(SecondaryButton()).disabled(mic.requesting)
                 }
             }
             .padding(.bottom, 14)
             HStack(spacing: 6) {
                 if granted {
                     Image(systemName: "checkmark.circle.fill").foregroundStyle(P.landed).font(.system(size: 12))
-                    Text("Done").font(T.callout).foregroundStyle(P.ink2)
+                    Text(L10n.tr("Done")).font(T.callout).foregroundStyle(P.ink2)
                 } else if page == .microphone && mic.status == .denied {
-                    Text("Turn on Freefall in Privacy & Security > Microphone.").font(T.callout).foregroundStyle(P.ink2)
+                    Text(L10n.tr("Turn on Freefall in Privacy & Security > Microphone.")).font(T.callout).foregroundStyle(P.ink2)
                 } else if page == .microphone && mic.status == .restricted {
-                    Text("Your Mac restricts microphone access.").font(T.callout).foregroundStyle(P.ink2)
+                    Text(L10n.tr("Your Mac restricts microphone access.")).font(T.callout).foregroundStyle(P.ink2)
                 } else {
                     ProgressView().controlSize(.mini)
                     Text(c.waiting).font(T.callout).foregroundStyle(P.ink2)
@@ -196,38 +196,38 @@ struct OnboardingView: View {
                 state.model = BrainLaunch.provider(named: name).defaultModel
                 keyDraft = KeychainDraft()
             })) {
-                ForEach(BrainLaunch.providers, id: \.name) { Text($0.name).tag($0.name) }
+                ForEach(BrainLaunch.providers, id: \.name) { Text(L10n.tr($0.name)).tag($0.name) }
             }
             .labelsHidden().frame(width: 130)
-            .accessibilityLabel("Provider")
-            TextField("Model", text: $state.model).font(T.mono).textFieldStyle(.roundedBorder)
-                .accessibilityLabel("Model")
+            .accessibilityLabel(L10n.tr("Provider"))
+            TextField(L10n.tr("Model"), text: $state.model).font(T.mono).textFieldStyle(.roundedBorder)
+                .accessibilityLabel(L10n.tr("Model"))
         }
         .padding(.bottom, 8)
         if let account = chosen.keyAccount {
             HStack(spacing: 8) {
                 if hasKey && !keyDraft.replacing {
                     Image(systemName: "checkmark.circle.fill").foregroundStyle(P.landed).font(.system(size: 12))
-                    Text("\(account) saved in Keychain").font(T.callout).foregroundStyle(P.ink2)
+                    Text(L10n.format("%@ saved in Keychain", account)).font(T.callout).foregroundStyle(P.ink2)
                     Spacer()
-                    Button("Replace") { keyDraft.beginReplacement() }.buttonStyle(LinkButton())
+                    Button(L10n.tr("Replace")) { keyDraft.beginReplacement() }.buttonStyle(LinkButton())
                 } else {
-                    SecureField("Paste your \(chosen.name) key", text: $keyDraft.value).textFieldStyle(.roundedBorder)
+                    SecureField(L10n.format("Paste your %@ key", chosen.name), text: $keyDraft.value).textFieldStyle(.roundedBorder)
                         .onSubmit(saveKey)
-                    Button("Save", action: saveKey).buttonStyle(SecondaryButton()).disabled(!keyDraft.canSave)
+                    Button(L10n.tr("Save"), action: saveKey).buttonStyle(SecondaryButton()).disabled(!keyDraft.canSave)
                 }
             }
             .padding(.bottom, 6)
         }
         if keyDraft.saveFailed {
-            Text("Could not save to Keychain. Try again.").font(T.caption).foregroundStyle(P.cutaway)
+            Text(L10n.tr("Could not save to Keychain. Try again.")).font(T.caption).foregroundStyle(P.cutaway)
         }
-        Text(chosen.keyHint).font(T.caption).foregroundStyle(P.ink3).padding(.bottom, 10)
+        Text(L10n.tr(chosen.keyHint)).font(T.caption).foregroundStyle(P.ink3).padding(.bottom, 10)
         ChatGPTPlanRow(state: state).padding(.bottom, 12)
         HStack(spacing: 10) {
-            Button("Continue") { next() }.buttonStyle(PrimaryButton())
+            Button(L10n.tr("Continue")) { next() }.buttonStyle(PrimaryButton())
             if !hasKey {
-                Button("Use the Demo model") {
+                Button(L10n.tr("Use the Demo model")) {
                     state.provider = "Demo"
                     state.model = "demo"
                 }.buttonStyle(LinkButton())
@@ -249,21 +249,23 @@ struct OnboardingView: View {
             switch state.demo {
             case .idle:
                 Image(systemName: hasKey ? "eye" : "bolt").foregroundStyle(P.ink3).font(.system(size: 12))
-                Text(hasKey ? "Model: \(state.providerSpec)"
-                     : "No key yet? Instant commands like \u{201C}scroll down\u{201D} and \u{201C}next tab\u{201D} need no model.")
+                Text(hasKey ? L10n.format("Model: %@", state.providerSpec)
+                     : L10n.tr("No key yet? Instant commands like “scroll down” and “next tab” need no model."))
                     .font(T.callout).foregroundStyle(P.ink2).lineLimit(2)
             case .running:
                 ProgressView().controlSize(.mini)
-                Text(state.brainNote ?? (state.status == .connected ? "Planning on your screen" : "Connecting"))
+                Text(state.brainNote ?? (state.status == .connected ? L10n.tr("Planning on your screen") : L10n.tr("Connecting")))
                     .font(T.callout).foregroundStyle(P.ink2).lineLimit(1)
             case .done(let n, let said):
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(P.landed).font(.system(size: 12))
                 if state.demoInstant {
-                    Text("\u{201C}\(AppState.instantDemoText)\u{201D} ran instantly: no model, no key, no network. "
-                         + "Dry run, so nothing moved. Try \u{201C}next tab\u{201D} or \u{201C}zoom in\u{201D} any time.")
+                    Text(L10n.format("“%@” ran instantly: no model, no key, no network. Dry run, so nothing moved. Try “next tab” or “zoom in” any time.", AppState.instantDemoText))
                         .font(T.callout).foregroundStyle(P.ink2).lineLimit(3)
                 } else {
-                    Text((said.isEmpty ? "" : "\u{201C}\(said)\u{201D}\n") + "Planned \(n) step\(n == 1 ? "" : "s"). Nothing was clicked or typed.")
+                    let planned = n == 1
+                        ? L10n.format("Planned %d step. Nothing was clicked or typed.", n)
+                        : L10n.format("Planned %d steps. Nothing was clicked or typed.", n)
+                    Text((said.isEmpty ? "" : "\u{201C}\(said)\u{201D}\n") + planned)
                         .font(T.callout).foregroundStyle(P.ink2).lineLimit(3)
                 }
             case .failed(let why):
@@ -275,21 +277,21 @@ struct OnboardingView: View {
         .padding(.bottom, 12)
         HStack(spacing: 10) {
             if case .done = state.demo {
-                Button("Continue") { next() }.buttonStyle(PrimaryButton())
-                Button("Run again") { state.demoInstant ? state.runInstantDemo() : state.runDemo() }.buttonStyle(SecondaryButton())
+                Button(L10n.tr("Continue")) { next() }.buttonStyle(PrimaryButton())
+                Button(L10n.tr("Run again")) { state.demoInstant ? state.runInstantDemo() : state.runDemo() }.buttonStyle(SecondaryButton())
             } else if !hasKey {
                 // No key yet: the instant command is the first thing that works.
-                Button("Try \u{201C}\(AppState.instantDemoText)\u{201D}") { state.runInstantDemo() }.buttonStyle(PrimaryButton())
+                Button(L10n.format("Try “%@”", AppState.instantDemoText)) { state.runInstantDemo() }.buttonStyle(PrimaryButton())
                     .disabled(state.demo == .running)
-                Button("Run a dry run") { state.runDemo() }.buttonStyle(SecondaryButton())
+                Button(L10n.tr("Run a dry run")) { state.runDemo() }.buttonStyle(SecondaryButton())
                     .disabled(state.demo == .running)
-                Button("Skip") { next() }.buttonStyle(LinkButton())
+                Button(L10n.tr("Skip")) { next() }.buttonStyle(LinkButton())
             } else {
-                Button("Run a dry run") { state.runDemo() }.buttonStyle(PrimaryButton())
+                Button(L10n.tr("Run a dry run")) { state.runDemo() }.buttonStyle(PrimaryButton())
                     .disabled(state.demo == .running)
-                Button("Try \u{201C}\(AppState.instantDemoText)\u{201D}") { state.runInstantDemo() }.buttonStyle(SecondaryButton())
+                Button(L10n.format("Try “%@”", AppState.instantDemoText)) { state.runInstantDemo() }.buttonStyle(SecondaryButton())
                     .disabled(state.demo == .running)
-                Button("Skip") { next() }.buttonStyle(LinkButton())
+                Button(L10n.tr("Skip")) { next() }.buttonStyle(LinkButton())
             }
         }
     }
@@ -314,7 +316,7 @@ struct OnboardingView: View {
 
     func providerChip(_ name: String, x: CGFloat, y: CGFloat) -> some View {
         let on = name == chosen.name
-        return Text(name).font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.black.opacity(0.75))
+        return Text(L10n.tr(name)).font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.black.opacity(0.75))
             .padding(.horizontal, 12).frame(height: 28)
             .background(Capsule().fill(Color.white.opacity(on ? 1 : 0.7)))
             .overlay(Capsule().stroke(on ? P.canopy : Color.clear, lineWidth: 2))
@@ -346,7 +348,7 @@ struct OnboardingView: View {
                 }
             case .accessibility:
                 ZStack {
-                    Text("Search").font(.system(size: 13, weight: .semibold)).foregroundStyle(.black.opacity(0.8))
+                    Text(L10n.tr("Search")).font(.system(size: 13, weight: .semibold)).foregroundStyle(.black.opacity(0.8))
                         .padding(.horizontal, 14).frame(height: 30)
                         .background(RoundedRectangle(cornerRadius: 8).fill(.white))
                         .shadow(color: .black.opacity(0.12), radius: 6, y: 3)
@@ -370,7 +372,7 @@ struct OnboardingView: View {
                         .shadow(color: .black.opacity(0.15), radius: 10, y: 6)
                     Circle().stroke(P.canopy, style: StrokeStyle(lineWidth: 2, dash: [4, 3])).frame(width: 40, height: 40)
                         .offset(x: 40, y: 10)
-                    Text("DRY RUN").font(.system(size: 10, weight: .bold)).tracking(1).foregroundStyle(P.canopy)
+                    Text(L10n.tr("DRY RUN")).font(.system(size: 10, weight: .bold)).tracking(1).foregroundStyle(P.canopy)
                         .offset(x: -54, y: -42)
                     BuddyView(state: .working).scaleEffect(1.6).offset(x: 40 + 18, y: 10 + 18)
                 }
@@ -382,7 +384,7 @@ struct OnboardingView: View {
                     }
                     BuddyView(state: .listening, micLevel: 0.4).scaleEffect(2.4)
                     if replied {
-                        Text("Hi. I'm here when you need me.")
+                        Text(L10n.tr("Hi. I'm here when you need me."))
                             .font(T.bubble).foregroundStyle(P.ink)
                             .padding(.vertical, 9).padding(.horizontal, 12)
                             .floatingSurface(Capsule(), material: .regularMaterial)

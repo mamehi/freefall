@@ -107,16 +107,18 @@ public enum Disclosure {
         switch names.count {
         case 0: return ""
         case 1: return names[0]
-        default: return names.dropLast().joined(separator: ", ") + " and " + names[names.count - 1]
+        default:
+            let head = names.dropLast().joined(separator: ", ")
+            return L10n.format("%@ and %@", head, names[names.count - 1])
         }
     }
 
     /// The first-run screen, shown once before any frame is sent.
     public static func firstRun(recipients: [String]) -> String {
         guard !recipients.isEmpty else {
-            return "Freefall reads your screen, your voice and the text of the app you are using on this Mac only, while it is running."
+            return L10n.tr("Freefall reads your screen, your voice and the text of the app you are using on this Mac only, while it is running.")
         }
-        return "Freefall sends your screen, your voice and the text of the app you are using to \(list(recipients)), while it is running."
+        return L10n.format("Freefall sends your screen, your voice and the text of the app you are using to %@, while it is running.", list(recipients))
     }
 
     /// The first-run screen for the current setup. The Live model's company
@@ -170,11 +172,11 @@ public enum Disclosure {
 
     /// The extra line when the disclosure is shown again: who is new.
     public static func newRecipientsLine(_ new: [String]) -> String? {
-        new.isEmpty ? nil : "New since you last agreed: \(list(new))."
+        new.isEmpty ? nil : L10n.format("New since you last agreed: %@.", list(new))
     }
 
     /// The line under it, next to the Private mode link.
-    public static let privateModeHint = "Private mode sends only the windows of one app you pick."
+    public static var privateModeHint: String { L10n.tr("Private mode sends only the windows of one app you pick.") }
 
     /// The menu-bar line. While Freefall works on something (a task, push to
     /// talk, Live): "Screen → OpenAI", "Safari → OpenAI, Google". While idle
@@ -182,10 +184,11 @@ public enum Disclosure {
     /// OpenAI when you ask".
     public static func menuBarTitle(capture: CaptureMode, targetApp: String?, recipients: [String], active: Bool = true) -> String {
         let app = targetApp.flatMap { $0.isEmpty ? nil : $0 }
-        if capture == .app && app == nil { return "Private: no app picked" }
-        if recipients.isEmpty { return "Stays on this Mac" }
-        guard active else { return "Shared with \(list(recipients)) when you ask" }
-        return "\(capture == .screen ? "Screen" : app ?? "") → \(recipients.joined(separator: ", "))"
+        if capture == .app && app == nil { return L10n.tr("Private: no app picked") }
+        if recipients.isEmpty { return L10n.tr("Stays on this Mac") }
+        guard active else { return L10n.format("Shared with %@ when you ask", list(recipients)) }
+        let source = capture == .screen ? L10n.tr("Screen") : (app ?? "")
+        return L10n.format("%@ → %@", source, recipients.joined(separator: ", "))
     }
 
     /// The indicator sentence (tooltip, popover, Settings): what is sent, and
@@ -193,14 +196,14 @@ public enum Disclosure {
     public static func indicator(capture: CaptureMode, targetApp: String?, recipients: [String], active: Bool = true) -> String {
         switch capture {
         case .screen:
-            if recipients.isEmpty { return "Your screen, voice and app text stay on this Mac" }
-            return active ? "Sending your screen, voice and app text to \(list(recipients))"
-                : "Shared with \(list(recipients)) when you ask: your screen, voice and app text"
+            if recipients.isEmpty { return L10n.tr("Your screen, voice and app text stay on this Mac") }
+            return active ? L10n.format("Sending your screen, voice and app text to %@", list(recipients))
+                : L10n.format("Shared with %@ when you ask: your screen, voice and app text", list(recipients))
         case .app:
-            guard let app = targetApp, !app.isEmpty else { return "Private mode: pick an app to share in Settings" }
-            if recipients.isEmpty { return "Private: only \(app), and it stays on this Mac" }
-            return active ? "Private: sending only \(app) to \(list(recipients))"
-                : "Private: \(app) only, shared with \(list(recipients)) when you ask"
+            guard let app = targetApp, !app.isEmpty else { return L10n.tr("Private mode: pick an app to share in Settings") }
+            if recipients.isEmpty { return L10n.format("Private: only %@, and it stays on this Mac", app) }
+            return active ? L10n.format("Private: sending only %@ to %@", app, list(recipients))
+                : L10n.format("Private: %@ only, shared with %@ when you ask", app, list(recipients))
         }
     }
 }

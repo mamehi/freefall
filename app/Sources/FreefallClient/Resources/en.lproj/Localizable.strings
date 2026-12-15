@@ -1,0 +1,35 @@
+/* English UI. The key is the source wording. */
+
+"Listening" = "Listening";
+"Thinking" = "Thinking";
+"Working" = "Working";
+"Waiting for you" = "Waiting for you";
+"Paused" = "Paused";
+"Error" = "Error";
+"Done" = "Done";
+"idle" = "idle";
+"Idle" = "Idle";
+"Freefall is %@" = "Freefall is %@";
+"Freefall wants to %@ in %d seconds" = "Freefall wants to %@ in %d seconds";
+"Stop task" = "Stop task";
+"Freefall, %@" = "Freefall, %@";
+"in %d s" = "in %d s";
+"Cancel" = "Cancel";
+"Now" = "Now";
+"Do it now" = "Do it now";
+"Directory" = "Directory";
+"Search" = "Search";
+"No search yet" = "No search yet";
+"Follows your cursor" = "Follows your cursor";
+"Rings follow your voice" = "Rings follow your voice";
+"A light shimmer" = "A light shimmer";
+"Flies, leaves a trail" = "Flies, leaves a trail";
+"Amber and still" = "Amber and still";
+"Can't find Search" = "Can't find Search";
+"One shake, plain words" = "One shake, plain words";
+"Landed, verified" = "Landed, verified";
+"Blocked by %@" = "Blocked by %@";
+"Blocked by another window" = "Blocked by another window";
+"Blocked for safety" = "Blocked for safety";
+"Blocked by another app" = "Blocked by another app";
+"Could not start the brain (%@): %@" = "Could not start the brain (%@): %@";
