@@ -28,18 +28,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         let main = NSMenu()
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "Quit Freefall", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: L10n.tr("Quit Freefall"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         main.addItem(appItem)
         let editItem = NSMenuItem()
-        let edit = NSMenu(title: "Edit")
-        edit.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")
-        edit.addItem(withTitle: "Redo", action: Selector(("redo:")), keyEquivalent: "Z")
+        let edit = NSMenu(title: L10n.tr("Edit"))
+        edit.addItem(withTitle: L10n.tr("Undo"), action: Selector(("undo:")), keyEquivalent: "z")
+        edit.addItem(withTitle: L10n.tr("Redo"), action: Selector(("redo:")), keyEquivalent: "Z")
         edit.addItem(.separator())
-        edit.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        edit.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        edit.addItem(withTitle: L10n.tr("Cut"), action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: L10n.tr("Copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: L10n.tr("Paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: L10n.tr("Select All"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         editItem.submenu = edit
         main.addItem(editItem)
         NSApp.mainMenu = main
@@ -52,7 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         item.button?.target = self
         item.button?.action = #selector(togglePopover)
         item.button?.setAccessibilityLabel("Freefall")
-        item.button?.toolTip = "Freefall: hold \(Freefall.talkShortcut) to talk"
+        item.button?.toolTip = L10n.format("Freefall: hold %@ to talk", Freefall.talkShortcut)
         statusItem = item
 
         popover.behavior = .transient
@@ -97,14 +97,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             item.length = NSStatusItem.variableLength
             b.imagePosition = .imageLeading
             b.title = " " + state.menuBarTitle
-            b.toolTip = "\(state.sendingText). Hold \(Freefall.talkShortcut) to talk."
-            b.setAccessibilityLabel("Freefall\(word). \(state.sendingText)")
+            b.toolTip = L10n.format("%@. Hold %@ to talk.", state.sendingText, Freefall.talkShortcut)
+            b.setAccessibilityLabel(L10n.format("Freefall%@. %@", word, state.sendingText))
         } else {
             item.length = NSStatusItem.squareLength
             b.title = ""
             b.imagePosition = .imageOnly
-            b.toolTip = "Freefall: hold \(Freefall.talkShortcut) to talk. Not sending anything."
-            b.setAccessibilityLabel("Freefall\(word)")
+            b.toolTip = L10n.format("Freefall: hold %@ to talk. Not sending anything.", Freefall.talkShortcut)
+            b.setAccessibilityLabel(L10n.format("Freefall%@", word))
         }
     }
 
@@ -143,15 +143,15 @@ enum AppWindows {
             style.insert(.fullSizeContentView)
         case "settings":
             view = AnyView(SettingsView(state: state))
-            title = "Settings"
+            title = L10n.tr("Settings")
             style.insert(.fullSizeContentView)
         case "history":
             view = AnyView(HistoryView(state: state))
-            title = "History"
+            title = L10n.tr("History")
             style.insert(.fullSizeContentView)
         case "disclosure":
             view = AnyView(DisclosureView(state: state, done: onboardingDone))
-            title = "What Freefall sends"
+            title = L10n.tr("What Freefall sends")
         default:
             view = AnyView(PopoverView(state: state).background(.regularMaterial))
         }

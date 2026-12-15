@@ -1,0 +1,35 @@
+/* 한국어 UI. 키는 영어 원문입니다. */
+
+"Listening" = "듣는 중";
+"Thinking" = "생각 중";
+"Working" = "작업 중";
+"Waiting for you" = "기다리고 있어요";
+"Paused" = "일시 정지";
+"Error" = "오류";
+"Done" = "완료";
+"idle" = "대기";
+"Idle" = "대기";
+"Freefall is %@" = "Freefall이 %@";
+"Freefall wants to %@ in %d seconds" = "Freefall이 %2$d초 안에 %1$@하려고 합니다";
+"Stop task" = "작업 중지";
+"Freefall, %@" = "Freefall, %@";
+"in %d s" = "%d초 후";
+"Cancel" = "취소";
+"Now" = "바로";
+"Do it now" = "지금 하기";
+"Directory" = "주소록";
+"Search" = "검색";
+"No search yet" = "아직 검색하지 않음";
+"Follows your cursor" = "커서를 따라갑니다";
+"Rings follow your voice" = "목소리에 맞춰 고리가 퍼집니다";
+"A light shimmer" = "빛이 스칩니다";
+"Flies, leaves a trail" = "날아가며 자국을 남깁니다";
+"Amber and still" = "호박색으로 멈춰 있습니다";
+"Can't find Search" = "검색을 찾지 못했습니다";
+"One shake, plain words" = "한 번 흔들리고, 쉬운 말로 알립니다";
+"Landed, verified" = "도착했고, 확인했습니다";
+"Blocked by %@" = "%@에 가려짐";
+"Blocked by another window" = "다른 창에 가려짐";
+"Blocked for safety" = "안전을 위해 막음";
+"Blocked by another app" = "다른 앱이 가로막음";
+"Could not start the brain (%@): %@" = "브레인을 시작하지 못했습니다 (%1$@): %2$@";

@@ -465,7 +465,7 @@ public final class ClientSession {
         case EventType.safetyStarted, EventType.safetyFinished:
             if let s = try? env.payload(SafetyEvent.self) {
                 events.safety(s, env.type == EventType.safetyFinished)
-                if s.outcome == "block" { overlay?.model.showError(s.reason.map { String($0.prefix(40)) } ?? "Blocked for safety") }
+                if s.outcome == "block" { overlay?.model.showError(s.reason.map { String($0.prefix(40)) } ?? L10n.tr("Blocked for safety")) }
             }
         case EventType.confirmRequest:
             if let r = try? env.payload(ConfirmRequest.self) { confirm(r) }
@@ -724,7 +724,7 @@ public final class ClientSession {
         // it then shows the error without the name.
         if let note = out.localNote {
             events.log("cmd \(cmd.cmd_id): \(note)")
-            if let o = overlay { o.model.showError(o.visibleToCapture ? "Blocked by another app" : note) }
+            if let o = overlay { o.model.showError(o.visibleToCapture ? L10n.tr("Blocked by another app") : note) }
         }
         events.commandDone(cmd, out)
         if !queue.isEmpty {

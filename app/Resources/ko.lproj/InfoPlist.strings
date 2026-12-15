@@ -1,0 +1,5 @@
+/* 권한 대화상자에 보이는 문구. */
+"NSScreenCaptureUsageDescription" = "Freefall이 화면을 살펴, 부탁한 내용을 보고 자기가 한 일을 확인합니다.";
+"NSMicrophoneUsageDescription" = "말하기 키를 누르고 있는 동안 Freefall이 음성을 듣습니다. 말로 부탁할 수 있습니다.";
+"NSAppleEventsUsageDescription" = "부탁하면 Freefall이 Apple Events로 Mac의 앱을 조작합니다.";
+"NSAccessibilityUsageDescription" = "Freefall이 손쉬운 사용으로 앱의 버튼을 누르고 글을 입력합니다. 마우스나 키보드를 만지면 바로 멈춥니다.";
