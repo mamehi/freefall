@@ -48,7 +48,7 @@
 "Continue" = "계속";
 "Use the Demo model" = "데모 모델 사용";
 "Model: %@" = "모델: %@";
-"No key yet? Instant commands like “scroll down” and “next tab” need no model." = "아직 키가 없나요? “scroll down”, “next tab” 같은 즉시 명령은 모델이 필요 없습니다.";
+"No key yet? Instant commands like “scroll down” and “next tab” need no model." = "아직 키가 없습니까? “scroll down”, “next tab” 같은 즉시 명령은 모델이 필요 없습니다.";
 "Planning on your screen" = "화면에서 계획하는 중";
 "Connecting" = "연결 중";
 "“%@” ran instantly: no model, no key, no network. Dry run, so nothing moved. Try “next tab” or “zoom in” any time." = "“%@” 명령이 바로 실행되었습니다. 모델도, 키도, 네트워크도 없습니다. 모의 실행이라 아무것도 움직이지 않았습니다. 언제든 “next tab”이나 “zoom in”을 말해 보세요.";
@@ -59,7 +59,7 @@
 "Run a dry run" = "모의 실행";
 "Skip" = "건너뛰기";
 "DRY RUN" = "모의 실행";
-"Hi. I'm here when you need me." = "안녕하세요. 필요할 때 여기 있을게요.";
+"Hi. I'm here when you need me." = "안녕하세요. 필요하실 때 여기 있겠습니다.";
 "OpenRouter" = "OpenRouter";
 "OpenAI" = "OpenAI";
 "Anthropic" = "Anthropic";
@@ -74,7 +74,7 @@
 "Shortcuts" = "단축키";
 "Privacy" = "개인정보 보호";
 "About" = "정보";
-"Behaviour" = "동작";
+"Behaviour" = "작동 방식";
 "Input mode" = "입력 모드";
 "Speed" = "속도";
 "Careful" = "신중";
@@ -90,7 +90,7 @@
 "Drive uses your real mouse and keyboard. Press Esc twice to stop." = "드라이브는 실제 마우스와 키보드를 사용합니다. Esc를 두 번 누르면 멈춥니다.";
 "Stop" = "중지";
 "Esc twice, always on" = "Esc 두 번, 항상 켜져 있음";
-"Pointer tolerance" = "포인터 민감도";
+"Pointer tolerance" = "포인터 허용 범위";
 "Used in Drive and Dry-run." = "드라이브와 모의 실행에서 사용합니다.";
 "Brain" = "브레인";
 "Retry" = "다시 시도";
@@ -235,7 +235,7 @@
 "Looked closer" = "더 살펴봄";
 "Pressed" = "누름";
 "Focused" = "포커스 이동";
-"Opened %@" = "%@ 열음";
+"Opened %@" = "%@ 엶";
 "Pointed" = "가리킴";
 "Pointed at \"%@\"" = "“%@” 가리킴";
 "Circled" = "동그라미 침";
